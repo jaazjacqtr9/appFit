@@ -1,0 +1,44 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, Button, FlatList } from 'react-native';
+
+export default function App() {
+  const [exercise, setExercise] = useState('');
+  const [list, setList] = useState([]);
+
+  const addExercise = () => {
+    if (exercise.trim() === '') return;
+    setList([...list, { id: Date.now().toString(), name: exercise }]);
+    setExercise('');
+  };
+
+  const deleteExercise = (id) => {
+    setList(list.filter(item => item.id !== id));
+  };
+
+  return (
+    <View style={{ padding: 20 }}>
+      <Text>FitApp</Text>
+
+      <TextInput
+        placeholder="Ejercicio"
+        value={exercise}
+        onChangeText={setExercise}
+        style={{ borderWidth: 1, marginBottom: 10 }}
+      />
+
+      <Button title="Agregar" onPress={addExercise} />
+
+      <FlatList
+        data={list}
+        keyExtractor={item => item.id}
+        renderItem={({ item }) => (
+          <View>
+            <Text onPress={() => deleteExercise(item.id)}>
+              {item.name} (tap para eliminar)
+            </Text>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
